@@ -1,0 +1,7 @@
+**/._*
+**/.DS_Store
+
+node_modules/
+render/bundle.js
+*.log
+.env.local

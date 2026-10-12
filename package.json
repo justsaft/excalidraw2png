@@ -1,0 +1,27 @@
+{
+  "name": "excalidraw-md-to-png",
+  "version": "1.0.0",
+  "description": "Convert Obsidian Excalidraw (.excalidraw.md) files to OCR-friendly PNG images",
+  "type": "module",
+  "bin": {
+    "excalidraw-md-to-png": "./bin/cli.js"
+  },
+  "scripts": {
+    "build": "node scripts/build-renderer.js",
+    "postinstall": "node scripts/build-renderer.js && playwright install chromium",
+    "test:extract": "node test/extract.test.js"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.17.6",
+    "commander": "^12.1.0",
+    "esbuild": "^0.23.1",
+    "lz-string": "^1.5.0",
+    "playwright": "^1.47.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
