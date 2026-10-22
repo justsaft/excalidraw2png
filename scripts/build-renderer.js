@@ -18,7 +18,13 @@ await build({
   platform: "browser",
   target: "chrome110",
   outfile: join(root, "render", "bundle.js"),
-  define: { "process.env.NODE_ENV": '"production"' },
+  // Both are read at bundle-load time. Without the IS_PREACT define, the
+  // bundle references a bare `process` and throws in the browser before
+  // window.ExcalidrawRenderer is assigned.
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    "process.env.IS_PREACT": '"false"',
+  },
   loader: { ".woff2": "dataurl", ".woff": "dataurl" },
 });
 
