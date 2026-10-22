@@ -32,6 +32,59 @@ If your environment can't download Playwright's Chromium (e.g. a locked-down
 CI or sandbox), point the tool at any system Chrome/Chromium instead — see
 `--executable-path` below.
 
+`npm install` does **not** put an `excalidraw-md-to-png` command on your
+`PATH`. This package isn't published to npm, and npm doesn't link a project's
+own `bin` for itself. To get the command from another project, see
+[Installing into another project](#installing-into-another-project).
+
+### Installing into another project
+
+Prepare the checkout once — this is the step that builds `render/bundle.js`:
+
+```bash
+cd /path/to/excalidraw2png-cli
+npm install
+```
+
+Then pick one:
+
+**Global command** (symlink in npm's global prefix, e.g. `/opt/homebrew/bin`):
+
+```bash
+cd /path/to/excalidraw2png-cli
+npm link
+which excalidraw-md-to-png    # should print a path on your PATH
+```
+
+`npm link` points the command at the checkout itself, so rebuilds take effect
+without reinstalling — but moving or deleting the checkout breaks the command.
+
+**Per-project dependency** (no global changes):
+
+```bash
+cd /path/to/other-project
+npm install /path/to/excalidraw2png-cli
+npx excalidraw-md-to-png ./diagrams/flow.excalidraw.md
+```
+
+This creates `other-project/node_modules/.bin/excalidraw-md-to-png`, which
+`npx` finds automatically. You can also put `node_modules/.bin` on `PATH` or
+call the symlink directly.
+
+Notes:
+
+- Installing from a local folder only symlinks the package; it does not
+  install the checkout's own dependencies. That's why the `npm install` in
+  the checkout comes first.
+- Neither route re-runs the renderer build. If `render/bundle.js` is missing
+  (fresh checkout, `--ignore-scripts`, or a blocked install script), run
+  `npm run build` in the checkout.
+- An installer that blocks dependency scripts (npm 12 does by default) will
+  skip `playwright install chromium`; run `npx playwright install chromium`
+  once in the checkout, or use `--executable-path` with a system Chrome.
+- If the command isn't on `PATH` and you don't want to link it, invoke the
+  script directly: `node /path/to/excalidraw2png-cli/bin/cli.js <input>`.
+
 ## Usage
 
 ```bash
